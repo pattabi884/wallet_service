@@ -1,0 +1,56 @@
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["driverAdapters"]
+}
+
+datasource db {
+  provider = "postgresql"
+  // Note: No URL here! It is handled by the adapter/config.
+}
+
+model Wallet {
+  id               String   @id @default(uuid())
+  userId           String   @unique
+  availableBalance Decimal  @default(0.00) @db.Decimal(15, 2)
+  lockedBalance    Decimal  @default(0.00) @db.Decimal(15, 2)
+  
+  transactions     Transaction[]
+  ledgerEntries    Ledger[]
+}
+
+model Transaction {
+  id              String            @id @default(uuid())
+  walletId        String
+  amount          Decimal           @db.Decimal(15, 2)
+  type            TransactionType
+  status          TransactionStatus @default(PENDING)
+  referenceId     String            @unique 
+  createdAt       DateTime          @default(now())
+  updatedAt       DateTime          @updatedAt
+
+  wallet          Wallet            @relation(fields: [walletId], references: [id])
+  ledgerEntries   Ledger[]
+}
+
+model Ledger {
+  id            String   @id @default(uuid())
+  walletId      String
+  transactionId String
+  amount        Decimal  @db.Decimal(15, 2)
+  balanceAfter  Decimal  @db.Decimal(15, 2)
+  createdAt     DateTime @default(now())
+
+  wallet        Wallet      @relation(fields: [walletId], references: [id])
+  transaction   Transaction @relation(fields: [transactionId], references: [id])
+}
+
+enum TransactionType {
+  DEBIT
+  CREDIT
+}
+
+enum TransactionStatus {
+  PENDING
+  SUCCESS
+  FAILED
+}

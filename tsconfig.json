@@ -1,0 +1,10 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "CommonJS",        // <--- Changed from NodeNext
+    "moduleResolution": "node",  // <--- Changed from NodeNext
+    "strict": true,
+    "skipLibCheck": true,
+    "esModuleInterop": true      // <--- Add this for easier imports
+  }
+}

@@ -1,0 +1,17 @@
+# Dependencies
+node_modules
+npm-debug.log
+
+# Environment variables (NEVER UPLOAD THIS)
+.env
+
+# Build outputs
+dist
+build
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Prisma generated files (optional, but good practice)
+prisma/migrations
