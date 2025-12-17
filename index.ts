@@ -129,4 +129,5 @@ app.post('/api/update', async (req: Request<{}, {}, UpdateReq>, res: Response) =
 const PORT = 3000;
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
+  console.log(`Successfully connected to the server`);
 });
